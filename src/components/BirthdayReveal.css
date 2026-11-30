@@ -1,0 +1,648 @@
+/* Birthday Reveal — Chapter 03 */
+
+.birthday-screen {
+  min-height: calc(100vh - 78px);
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px 80px;
+  background:
+    radial-gradient(
+      circle at 18% 18%,
+      rgba(233, 191, 200, 0.38),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 82% 78%,
+      rgba(248, 231, 233, 0.92),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 240, 224, 0.75),
+      transparent 45%
+    ),
+    var(--cream);
+}
+
+/* Ambient layer: confetti, floating hearts, sparkles */
+
+.birthday-ambience {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.floating-heart {
+  position: absolute;
+  color: rgba(157, 82, 105, 0.22);
+  font-family: 'Cormorant Garamond', serif;
+  user-select: none;
+}
+
+.ambient-sparkle {
+  position: absolute;
+  color: rgba(196, 134, 150, 0.45);
+  font-size: 18px;
+  user-select: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  opacity: 0;
+  border-radius: 2px;
+}
+
+.confetti-petal {
+  width: 9px;
+  height: 12px;
+  border-radius: 60% 0 60% 0;
+}
+
+.confetti-ribbon {
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.confetti-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.confetti-rose {
+  background: rgba(233, 191, 200, 0.75);
+}
+
+.confetti-deep {
+  background: rgba(157, 82, 105, 0.55);
+}
+
+.confetti-blush {
+  background: rgba(248, 231, 233, 0.95);
+  border: 1px solid rgba(157, 82, 105, 0.2);
+}
+
+.confetti-gold {
+  background: rgba(230, 194, 139, 0.72);
+}
+
+/* Main glassmorphic celebration card */
+
+.birthday-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  padding: 54px 44px 48px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(157, 82, 105, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 24px 70px rgba(100, 45, 65, 0.08);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.birthday-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  font-weight: 500;
+  color: var(--deep-rose);
+  margin-bottom: 16px;
+}
+
+.birthday-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 6.8vw, 68px);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--wine);
+}
+
+.birthday-heading span {
+  font-style: italic;
+  color: var(--deep-rose);
+  display: inline-block;
+}
+
+.birthday-subtitle {
+  max-width: 500px;
+  margin: 16px auto 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+/* Cake stage */
+
+.cake-stage {
+  position: relative;
+  width: 240px;
+  height: 215px;
+  margin: 34px auto 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cake-glow {
+  position: absolute;
+  width: 220px;
+  height: 185px;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 153, 0.45) 0%,
+    rgba(233, 191, 200, 0.28) 45%,
+    transparent 72%
+  );
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+/* Candles */
+
+.candles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: -2px;
+  z-index: 4;
+}
+
+.candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-flame {
+  width: 12px;
+  height: 19px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(
+    circle at 50% 70%,
+    #fff7d6 0%,
+    #ffcf70 48%,
+    #f59b62 100%
+  );
+  box-shadow:
+    0 0 12px rgba(255, 198, 109, 0.85),
+    0 0 24px rgba(255, 179, 128, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  transform-origin: bottom center;
+}
+
+.flame-core {
+  width: 5px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fffdf5;
+}
+
+.candle-wick {
+  width: 2px;
+  height: 5px;
+  background: var(--wine);
+  border-radius: 1px;
+}
+
+.candle-body {
+  width: 9px;
+  height: 30px;
+  border-radius: 3px 3px 1px 1px;
+  background: repeating-linear-gradient(
+    -35deg,
+    #fff8f0,
+    #fff8f0 4px,
+    #e9bfc8 4px,
+    #e9bfc8 8px
+  );
+  border: 1px solid rgba(157, 82, 105, 0.18);
+  box-shadow: inset -2px 0 0 rgba(157, 82, 105, 0.08);
+}
+
+.candle-center .candle-body {
+  height: 36px;
+  background: repeating-linear-gradient(
+    -35deg,
+    #fff8f0,
+    #fff8f0 4px,
+    #d69aa9 4px,
+    #d69aa9 8px
+  );
+}
+
+/* Cake tiers */
+
+.cake-tier {
+  position: relative;
+  border-radius: 10px 10px 4px 4px;
+  overflow: hidden;
+  border: 1px solid rgba(157, 82, 105, 0.16);
+}
+
+.tier-top {
+  width: 112px;
+  height: 48px;
+  background: linear-gradient(180deg, #fffdfb 0%, #f8e7e9 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  box-shadow: 0 4px 10px rgba(100, 45, 65, 0.08);
+}
+
+.tier-heart {
+  margin-top: 10px;
+  font-size: 16px;
+  color: var(--deep-rose);
+}
+
+.tier-bottom {
+  width: 164px;
+  height: 60px;
+  margin-top: -2px;
+  background: linear-gradient(180deg, #f3d2da 0%, #e4b1be 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  z-index: 2;
+  box-shadow: 0 10px 22px rgba(100, 45, 65, 0.12);
+}
+
+.tier-icing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: #e9bfc8;
+  border-radius: 8px 8px 0 0;
+}
+
+.tier-icing-rose {
+  background: #fffaf5;
+}
+
+.icing-drip {
+  position: absolute;
+  top: 8px;
+  width: 14px;
+  height: 11px;
+  background: inherit;
+  border-radius: 0 0 10px 10px;
+}
+
+.drip-1 { left: 10%; height: 10px; }
+.drip-2 { left: 32%; height: 14px; }
+.drip-3 { left: 55%; height: 9px; }
+.drip-4 { left: 76%; height: 13px; }
+.drip-5 { left: 88%; height: 8px; }
+
+.cake-pearls {
+  display: flex;
+  gap: 12px;
+  z-index: 2;
+}
+
+.cake-pearls span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cream);
+  box-shadow: 0 1px 3px rgba(100, 45, 65, 0.18);
+}
+
+/* Cake pedestal */
+
+.cake-plate {
+  width: 196px;
+  height: 10px;
+  margin-top: -1px;
+  background: linear-gradient(180deg, #ffffff 0%, #f2dce0 100%);
+  border: 1px solid rgba(157, 82, 105, 0.16);
+  border-radius: 50px;
+  box-shadow: 0 5px 14px rgba(100, 45, 65, 0.12);
+  z-index: 3;
+}
+
+.cake-stand-stem {
+  width: 24px;
+  height: 16px;
+  background: linear-gradient(90deg, #e5bfc8, #fff8f0, #dfafb9);
+  border-inline: 1px solid rgba(157, 82, 105, 0.15);
+}
+
+.cake-stand-base {
+  width: 84px;
+  height: 8px;
+  border-radius: 40px 40px 6px 6px;
+  background: linear-gradient(180deg, #f6e3e7 0%, #dfafb9 100%);
+  border: 1px solid rgba(157, 82, 105, 0.16);
+  box-shadow: 0 6px 14px rgba(100, 45, 65, 0.1);
+}
+
+.cake-sparkle {
+  position: absolute;
+  color: #d99f77;
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.cs-left {
+  left: 14px;
+  top: 46px;
+}
+
+.cs-right {
+  right: 12px;
+  top: 56px;
+}
+
+.cs-top {
+  right: 46px;
+  top: 8px;
+  font-size: 13px;
+  color: var(--deep-rose);
+}
+
+/* Message block */
+
+.birthday-message-box {
+  max-width: 530px;
+  margin: 0 auto 32px;
+}
+
+.message-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.divider-line {
+  width: 48px;
+  height: 1px;
+  background: rgba(157, 82, 105, 0.25);
+}
+
+.divider-heart {
+  font-size: 14px;
+  color: var(--deep-rose);
+}
+
+.birthday-message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--wine);
+}
+
+/* CTA button */
+
+.birthday-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.birthday-continue-button {
+  padding: 15px 36px;
+  border: none;
+  border-radius: 50px;
+  background: var(--deep-rose);
+  color: var(--white);
+  font-size: 12.5px;
+  letter-spacing: 0.6px;
+  box-shadow: 0 10px 24px rgba(157, 82, 105, 0.24);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.birthday-continue-button:hover {
+  background: var(--wine);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(157, 82, 105, 0.3);
+}
+
+.birthday-continue-button:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+
+.birthday-continue-button span {
+  margin-left: 7px;
+  font-size: 15px;
+}
+
+/* Footer */
+
+.birthday-footer {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 19px;
+  color: var(--deep-rose);
+  z-index: 2;
+}
+
+/* Motion — opted in only when user allows motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .birthday-stagger {
+    --stagger-step: 0.11s;
+    animation: revealRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .birthday-stagger {
+      animation-delay: calc((sibling-index() - 1) * var(--stagger-step));
+    }
+  }
+
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .birthday-stagger:nth-child(1) { animation-delay: 0s; }
+    .birthday-stagger:nth-child(2) { animation-delay: 0.11s; }
+    .birthday-stagger:nth-child(3) { animation-delay: 0.22s; }
+    .birthday-stagger:nth-child(4) { animation-delay: 0.33s; }
+    .birthday-stagger:nth-child(5) { animation-delay: 0.44s; }
+    .birthday-stagger:nth-child(6) { animation-delay: 0.55s; }
+  }
+
+  .cake-glow {
+    animation: glowPulse 3.2s ease-in-out infinite;
+  }
+
+  .candle-flame {
+    animation: flameSway 1.8s ease-in-out infinite;
+  }
+
+  .candle-center .candle-flame {
+    animation-delay: 0.35s;
+  }
+
+  .floating-heart {
+    animation: heartDrift var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
+  }
+
+  .ambient-sparkle,
+  .cake-sparkle {
+    animation: sparkleTwinkle var(--twinkle-duration, 3.4s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  }
+
+  .cs-right {
+    animation-delay: 0.9s;
+  }
+
+  .cs-top {
+    animation-delay: 1.6s;
+  }
+
+  .confetti-piece {
+    animation: confettiFall var(--fall-duration, 8s) linear var(--fall-delay, 0s) infinite;
+  }
+}
+
+@keyframes revealRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translateX(-50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes flameSway {
+  0%, 100% {
+    transform: rotate(-3deg) scale(1);
+    opacity: 0.95;
+  }
+  50% {
+    transform: rotate(3deg) scale(1.06, 1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes heartDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, 95vh, 0) rotate(260deg);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .birthday-screen {
+    min-height: calc(100vh - 70px);
+    padding: 34px 16px 72px;
+  }
+
+  .birthday-card {
+    padding: 36px 22px 34px;
+  }
+
+  .birthday-eyebrow {
+    font-size: 8.5px;
+    letter-spacing: 2.5px;
+  }
+
+  .birthday-subtitle {
+    font-size: 12px;
+  }
+
+  .cake-stage {
+    transform: scale(0.9);
+    margin: 22px auto 16px;
+  }
+
+  .birthday-message {
+    font-size: 19px;
+  }
+
+  .birthday-continue-button {
+    width: 100%;
+    max-width: 280px;
+    padding: 14px 26px;
+  }
+
+  .floating-heart {
+    opacity: 0.55;
+  }
+
+  .birthday-footer {
+    font-size: 17px;
+  }
+}

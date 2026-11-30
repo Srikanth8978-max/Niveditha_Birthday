@@ -1,0 +1,477 @@
+/* Chapter 05 — Our Little Memories */
+
+.memories-screen {
+  min-block-size: calc(100dvh - 78px);
+  inline-size: 100%;
+  position: relative;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 54px 82px;
+  padding-inline: 20px;
+  background:
+    radial-gradient(
+      circle at 12% 14%,
+      rgba(233, 191, 200, 0.36),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 88% 36%,
+      rgba(248, 231, 233, 0.9),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 16% 84%,
+      rgba(233, 191, 200, 0.28),
+      transparent 36%
+    ),
+    var(--cream);
+}
+
+/* Floating ambient accents */
+
+.memories-ambience {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.memories-float-accent {
+  position: absolute;
+  color: rgba(157, 82, 105, 0.2);
+  font-family: 'Cormorant Garamond', serif;
+  user-select: none;
+}
+
+/* Container & Header */
+
+.memories-container {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  max-inline-size: 980px;
+}
+
+.memories-header {
+  text-align: center;
+  max-inline-size: 620px;
+  margin-inline: auto;
+  margin-block-end: 46px;
+}
+
+.memories-eyebrow {
+  font-size: 10px;
+  letter-spacing: 3.5px;
+  font-weight: 500;
+  color: var(--deep-rose);
+  margin-block-end: 14px;
+}
+
+.memories-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 1.4rem + 4.5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--wine);
+}
+
+.memories-subtitle {
+  margin-block-start: 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* Scrapbook Grid */
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+/* Individual Scrapbook Card */
+
+.memory-card {
+  position: relative;
+  container-type: inline-size;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(rgba(157, 82, 105, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 248, 240, 0.9) 100%);
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(157, 82, 105, 0.16);
+  border-radius: 10px;
+  padding: 16px 16px 22px;
+  box-shadow:
+    0 16px 42px rgba(100, 45, 65, 0.08),
+    0 3px 10px rgba(56, 37, 47, 0.05);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+}
+
+.memory-card:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.memory-card:nth-child(even) {
+  transform: rotate(0.85deg);
+}
+
+.memory-card:hover {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow:
+    0 24px 52px rgba(100, 45, 65, 0.13),
+    0 6px 14px rgba(157, 82, 105, 0.1);
+}
+
+/* Decorative masking tape */
+
+.memory-tape {
+  position: absolute;
+  z-index: 3;
+  background: rgba(233, 191, 200, 0.62);
+  border: 1px solid rgba(157, 82, 105, 0.14);
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(100, 45, 65, 0.08);
+  pointer-events: none;
+}
+
+.memory-tape-center {
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  inline-size: 74px;
+  block-size: 20px;
+}
+
+.memory-tape-corner {
+  top: -8px;
+  right: 22px;
+  transform: rotate(18deg);
+  inline-size: 62px;
+  block-size: 18px;
+}
+
+/* Photo Frame Area */
+
+.memory-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(157, 82, 105, 0.18);
+  background: var(--blush);
+  box-shadow: 0 8px 20px rgba(56, 37, 47, 0.08);
+}
+
+.memory-photo {
+  inline-size: 100%;
+  aspect-ratio: 3 / 5;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.memory-card-square .memory-photo {
+  aspect-ratio: 3 / 4.8;
+}
+
+.memory-card-keepsake .memory-photo {
+  aspect-ratio: 3 / 4;
+}
+
+/* Card Text */
+
+.memory-body {
+  padding-inline: 6px;
+  text-align: left;
+}
+
+.memory-tag {
+  display: inline-block;
+  font-family: 'Dancing Script', cursive;
+  font-size: 17px;
+  color: var(--deep-rose);
+  margin-block-end: 4px;
+}
+
+.memory-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.95rem);
+  font-weight: 600;
+  color: var(--wine);
+  line-height: 1.15;
+  margin-block-end: 8px;
+}
+
+.memory-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19.5px;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--wine);
+  opacity: 0.88;
+}
+
+/* Wide card adaptation via container query */
+
+@container (min-width: 480px) {
+  .memory-card-feature {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    padding: 20px 24px;
+  }
+
+  .memory-card-keepsake {
+    grid-template-columns: 1fr 1.05fr;
+    gap: 26px;
+    padding: 22px 28px;
+  }
+
+  .memory-card-keepsake .memory-media {
+    grid-column: 2;
+    grid-row: 1;
+    inline-size: 100%;
+    max-inline-size: 300px;
+    justify-self: end;
+  }
+
+  .memory-card-keepsake .memory-body {
+    grid-column: 1;
+    grid-row: 1;
+    padding-inline: 10px;
+  }
+}
+
+/* Tablet grid */
+
+@media (min-width: 620px) {
+  .memories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+
+  .memory-card-feature,
+  .memory-card-keepsake {
+    grid-column: span 2;
+  }
+}
+
+/* Desktop editorial scrapbook grid */
+
+@media (min-width: 880px) {
+  .memories-grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+  }
+
+  .memory-card-feature {
+    grid-column: span 7;
+    align-self: stretch;
+    align-content: center;
+  }
+
+  .memory-card-square {
+    grid-column: span 5;
+    align-self: stretch;
+  }
+
+  .memory-card-portrait {
+    grid-column: span 4;
+  }
+
+  .memory-card-portrait:nth-child(4) {
+    margin-block-start: 18px;
+  }
+
+  .memory-card-keepsake {
+    grid-column: 2 / span 10;
+  }
+}
+
+/* Navigation */
+
+.memories-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-block-start: 46px;
+}
+
+.memories-back-button {
+  background: transparent;
+  color: var(--deep-rose);
+  border: 1px solid var(--rose);
+  padding: 14px 26px;
+  border-radius: 50px;
+  font-size: 12px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.memories-back-button:hover {
+  background: var(--blush);
+  transform: translateY(-2px);
+}
+
+.memories-continue-button {
+  border: none;
+  background: var(--deep-rose);
+  color: var(--white);
+  padding: 15px 36px;
+  border-radius: 50px;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 22px rgba(157, 82, 105, 0.22);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memories-continue-button:hover {
+  background: var(--wine);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(157, 82, 105, 0.28);
+}
+
+.memories-continue-button span {
+  margin-inline-start: 7px;
+  font-size: 15px;
+}
+
+.memories-back-button:focus-visible,
+.memories-continue-button:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+
+/* Footer */
+
+.memories-footer {
+  position: relative;
+  z-index: 2;
+  margin-block-start: 38px;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+  font-size: 19px;
+  color: var(--deep-rose);
+}
+
+/* Motion — opted in only when user allows motion */
+
+@media (prefers-reduced-motion: no-preference) {
+  .memories-reveal {
+    animation: scrapbookFade 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .memories-header {
+    animation-delay: 0s;
+  }
+
+  .memory-card:nth-child(1) { animation-delay: 0.08s; }
+  .memory-card:nth-child(2) { animation-delay: 0.16s; }
+  .memory-card:nth-child(3) { animation-delay: 0.24s; }
+  .memory-card:nth-child(4) { animation-delay: 0.32s; }
+  .memory-card:nth-child(5) { animation-delay: 0.4s; }
+  .memory-card:nth-child(6) { animation-delay: 0.48s; }
+
+  .memories-navigation {
+    animation-delay: 0.54s;
+  }
+
+  .memories-float-accent {
+    animation: scrapbookFloat var(--float-duration, 6s) ease-in-out var(--float-delay, 0s) infinite;
+  }
+
+  .memory-card:hover .memory-photo {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes scrapbookFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrapbookFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .memories-screen {
+    min-block-size: calc(100dvh - 70px);
+    padding-block: 36px 58px;
+    padding-inline: 16px;
+  }
+
+  .memories-header {
+    margin-block-end: 32px;
+  }
+
+  .memories-eyebrow {
+    font-size: 8.5px;
+    letter-spacing: 2.5px;
+  }
+
+  .memories-subtitle {
+    font-size: 12.5px;
+  }
+
+  .memories-grid {
+    gap: 22px;
+  }
+
+  .memory-card {
+    inline-size: 100%;
+    max-inline-size: 400px;
+    margin-inline: auto;
+  }
+
+  .memory-card:nth-child(odd) {
+    transform: rotate(-0.4deg);
+  }
+
+  .memory-card:nth-child(even) {
+    transform: rotate(0.4deg);
+  }
+
+  .memory-caption {
+    font-size: 18px;
+  }
+
+  .memories-navigation {
+    margin-block-start: 34px;
+    gap: 10px;
+  }
+
+  .memories-back-button {
+    padding: 13px 20px;
+  }
+
+  .memories-continue-button {
+    padding: 14px 26px;
+  }
+
+  .memories-float-accent {
+    opacity: 0.55;
+  }
+}

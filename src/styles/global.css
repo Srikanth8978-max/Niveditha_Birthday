@@ -1,0 +1,336 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --blush: #f8e7e9;
+  --rose: #e9bfc8;
+  --cream: #fff8f0;
+  --deep-rose: #9d5269;
+  --wine: #38252f;
+  --white: #ffffff;
+  --muted: #9a7c83;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--wine);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Main application */
+
+.app-container {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 10% 20%,
+      rgba(233, 191, 200, 0.3),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      rgba(248, 231, 233, 0.8),
+      transparent 35%
+    ),
+    var(--cream);
+}
+
+/* Header */
+
+.top-bar {
+  width: 100%;
+  padding: 25px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--deep-rose);
+}
+
+.brand-icon {
+  font-size: 30px;
+}
+
+.chapter-count {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* Progress bar */
+
+.progress-container {
+  height: 3px;
+  width: 100%;
+  background: rgba(157, 82, 105, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--deep-rose);
+  transition: width 0.5s ease;
+}
+
+/* Main screen */
+
+.main-content {
+  min-height: calc(100vh - 75px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px 35px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease;
+}
+
+.content-card {
+  width: 100%;
+  max-width: 720px;
+  text-align: center;
+  padding: 65px 35px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(157, 82, 105, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 20px 70px rgba(100, 45, 65, 0.07);
+  backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--deep-rose);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+.main-heart {
+  font-size: 55px;
+  color: var(--deep-rose);
+  margin: 30px 0 12px;
+  animation: heartbeat 2s infinite;
+}
+
+.chapter-label {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.content-card h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 68px);
+  font-weight: 500;
+  color: var(--wine);
+  line-height: 1.1;
+}
+
+.chapter-subtitle {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* Chapter dots */
+
+.chapter-dots {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  margin: 40px 0 35px;
+}
+
+.chapter-dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: var(--rose);
+  transition: all 0.3s ease;
+}
+
+.chapter-dot.active {
+  width: 25px;
+  border-radius: 10px;
+  background: var(--deep-rose);
+}
+
+/* Navigation */
+
+.navigation-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.next-button {
+  border: none;
+  background: var(--deep-rose);
+  color: var(--white);
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(157, 82, 105, 0.2);
+}
+
+.next-button:hover {
+  background: var(--wine);
+  transform: translateY(-3px);
+}
+
+.back-button {
+  background: transparent;
+  color: var(--deep-rose);
+  border: 1px solid var(--rose);
+  padding: 14px 25px;
+  border-radius: 50px;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: var(--blush);
+}
+
+/* Decorative elements */
+
+.decorative-heart {
+  position: absolute;
+  color: rgba(157, 82, 105, 0.2);
+  font-family: 'Cormorant Garamond', serif;
+  pointer-events: none;
+}
+
+.heart-one {
+  top: 15%;
+  left: 12%;
+  font-size: 65px;
+}
+
+.heart-two {
+  top: 30%;
+  right: 12%;
+  font-size: 45px;
+}
+
+.heart-three {
+  bottom: 15%;
+  left: 18%;
+  font-size: 50px;
+}
+
+/* Footer */
+
+.footer-message {
+  margin-top: 45px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 20px;
+  color: var(--deep-rose);
+  text-align: center;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .top-bar {
+    padding: 20px 6%;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .main-content {
+    padding: 40px 16px 25px;
+  }
+
+  .content-card {
+    padding: 55px 18px;
+  }
+
+  .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .main-heart {
+    font-size: 45px;
+  }
+
+  .chapter-subtitle {
+    font-size: 12px;
+  }
+
+  .heart-one {
+    left: 3%;
+    top: 10%;
+  }
+
+  .heart-two {
+    right: 3%;
+  }
+
+  .heart-three {
+    left: 5%;
+    bottom: 10%;
+  }
+
+  .footer-message {
+    margin-top: 30px;
+  }
+}
